@@ -1,0 +1,240 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "NIA",
+		"description": "Blog de novedades sobre inteligencia artificial y agentes",
+		"author": "NIA"
+	},
+	"settings": {
+		"title": "NIA",
+		"tagline": "Las últimas novedades de inteligencia artificial y agentes, explicadas con claridad."
+	},
+	"collections": [
+		{
+			"slug": "posts",
+			"label": "Entradas",
+			"labelSingular": "Entrada",
+			"urlPattern": "/posts/{slug}",
+			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"commentsEnabled": true,
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Título",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Imagen destacada",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Contenido",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "excerpt",
+					"label": "Resumen",
+					"type": "text"
+				}
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "Páginas",
+			"labelSingular": "Página",
+			"urlPattern": "/pages/{slug}",
+			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Título",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Contenido",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "category",
+			"label": "Categorías",
+			"labelSingular": "Categoría",
+			"hierarchical": true,
+			"collections": ["posts"],
+			"terms": [
+				{ "slug": "modelos", "label": "Modelos de IA" },
+				{ "slug": "agentes", "label": "Agentes" },
+				{ "slug": "herramientas", "label": "Herramientas" },
+				{ "slug": "tendencias", "label": "Tendencias" }
+			]
+		},
+		{
+			"name": "tag",
+			"label": "Etiquetas",
+			"labelSingular": "Etiqueta",
+			"hierarchical": false,
+			"collections": ["posts"],
+			"terms": [
+				{ "slug": "ia-generativa", "label": "IA generativa" },
+				{ "slug": "llm", "label": "LLM" },
+				{ "slug": "automatizacion", "label": "Automatización" },
+				{ "slug": "desarrolladores", "label": "Desarrolladores" },
+				{ "slug": "novedades", "label": "Novedades" }
+			]
+		}
+	],
+	"bylines": [
+		{
+			"id": "byline-nia",
+			"slug": "nia",
+			"displayName": "NIA"
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Navegación principal",
+			"items": [
+				{ "type": "custom", "label": "Inicio", "url": "/" },
+				{ "type": "custom", "label": "Entradas", "url": "/posts" },
+				{ "type": "custom", "label": "Sobre NIA", "url": "/pages/about" }
+			]
+		}
+	],
+	"widgetAreas": [
+		{
+			"name": "sidebar",
+			"label": "Barra lateral",
+			"description": "Widgets mostrados junto a una entrada",
+			"widgets": [
+				{
+					"type": "component",
+					"componentId": "core:search",
+					"title": "Buscar"
+				},
+				{
+					"type": "component",
+					"componentId": "core:categories",
+					"title": "Categorías"
+				},
+				{
+					"type": "component",
+					"componentId": "core:tags",
+					"title": "Etiquetas"
+				},
+				{
+					"type": "component",
+					"componentId": "core:recent-posts",
+					"title": "Entradas recientes",
+					"props": { "count": 5, "showDate": true }
+				},
+				{
+					"type": "component",
+					"componentId": "core:archives",
+					"title": "Archivo",
+					"props": { "type": "monthly", "limit": 6 }
+				}
+			]
+		},
+		{
+			"name": "footer",
+			"label": "Pie de página",
+			"description": "Presentación breve del blog",
+			"widgets": [
+				{
+					"type": "content",
+					"title": "Sobre NIA",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "footer-about",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "footer-about-text",
+									"text": "Una mirada cercana y práctica a la evolución de la inteligencia artificial y los agentes."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"sections": [
+		{
+			"slug": "about-author",
+			"title": "Sobre la autora",
+			"description": "Biografía breve de NIA",
+			"keywords": ["autora", "bio", "NIA"],
+			"source": "theme",
+			"content": [
+				{
+					"_type": "block",
+					"style": "normal",
+					"_key": "author-bio",
+					"children": [
+						{
+							"_type": "span",
+							"_key": "author-bio-text",
+							"text": "NIA escribe sobre modelos, agentes, herramientas y aplicaciones prácticas de la inteligencia artificial."
+						}
+					]
+				}
+			]
+		}
+	],
+	"content": {
+		"pages": [
+			{
+				"id": "about",
+				"slug": "about",
+				"status": "published",
+				"data": {
+					"title": "Sobre NIA",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "about-intro",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "about-intro-text",
+									"text": "NIA es un blog dedicado a seguir las novedades más relevantes de la inteligencia artificial y los agentes: lanzamientos, herramientas, casos de uso y cambios que vale la pena entender."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "about-mission",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "about-mission-text",
+									"text": "Cada publicación busca separar la señal del ruido, explicar el contexto técnico y destacar posibles aplicaciones sin perder de vista sus límites."
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"posts": []
+	}
+}
